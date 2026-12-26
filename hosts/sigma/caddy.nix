@@ -47,10 +47,8 @@
       "git.caspervk.net" = {
         useACMEHost = "caspervk.net";
         extraConfig = ''
-          header +Set-Cookie "human=yes; Path=/"
-
           @bots {
-            not header Cookie *human=yes*
+            not header Cookie *human=yep*
             # From /robots.txt
             path \
               */src/* \
@@ -74,10 +72,15 @@
               <html>
                 <head>
                   <meta name="color-scheme" content="light dark">
-                  <meta http-equiv="refresh" content="0">
                 </head>
                 <body>
-                  Refreshing...
+                  <h1>Refreshing...</h1>
+                  See the page source if you don't have JavaScript enabled.
+                  <script>
+                    // https://fxgn.dev/blog/anubis
+                    document.cookie = "human=yep;"
+                    window.location.reload()
+                  </script>
                 </body>
               </html>
             HTML 429
